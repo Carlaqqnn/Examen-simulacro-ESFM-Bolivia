@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es-BO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulacro ESFM Bolivia | Preparación Académica</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            beigeBg: '#F5EFE6',
+            beigeCard: '#FBF8F3',
+            terracotta: '#B84A39',
+            terracottaDark: '#96382A',
+            ochre: '#D4A037',
+            emeraldBo: '#2D6A4F',
+            textileBlue: '#1D4E89',
+            warmCharcoal: '#2C241E',
+            warmMuted: '#6A5B50'
+          },
+          fontFamily: {
+            display: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #F5EFE6;
+      color: #2C241E;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Franja decorativa inspirada en aguayo boliviano */
+    .aguayo-stripe {
+      height: 10px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #B84A39 0px, #B84A39 26px,
+        #D4A037 26px, #D4A037 40px,
+        #2D6A4F 40px, #2D6A4F 66px,
+        #1D4E89 66px, #1D4E89 92px,
+        #F5EFE6 92px, #F5EFE6 98px,
+        #B84A39 98px, #B84A39 112px,
+        #D4A037 112px, #D4A037 128px
+      );
+    }
+
+    .aguayo-stripe-thin {
+      height: 5px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #B84A39 0px, #B84A39 18px,
+        #D4A037 18px, #D4A037 30px,
+        #2D6A4F 30px, #2D6A4F 48px,
+        #1D4E89 48px, #1D4E89 66px
+      );
+    }
+
+    .section-view {
+      display: none;
+      animation: fadeIn 0.22s ease-out;
+    }
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .timer-warning {
+      animation: pulseWarn 1.1s infinite;
+      background-color: #B84A39 !important;
+      color: #FFFFFF !important;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EAE1D3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4B49E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A7937A;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Franja Superior Aguayo -->
+  <div class="aguayo-stripe sticky top-0 z-50"></div>
+
+  <!-- Encabezado y Navegación -->
+  <header class="bg-beigeCard/95 backdrop-blur border-b border-warmCharcoal/10 sticky top-[10px] z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <button onclick="navigateTo('inicio')" class="flex items-center gap-3 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-terracotta text-white flex items-center justify-center shadow-md group-hover:scale-105 transition">
+          <!-- Icono SVG Birrete -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422A12.083 12.083 0 0112 20.055a12.083 12.083 0 01-6.16-9.477L12 14z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-lg sm:text-xl text-warmCharcoal leading-none block">
+            Simulacro <span class="text-terracotta">ESFM</span> Bolivia
+          </span>
+          <span class="text-xs font-semibold text-warmMuted">Práctica Independiente • Bolivia</span>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-2 flex-wrap">
+        <button id="nav-inicio" onclick="navigateTo('inicio')" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-sm font-bold transition bg-terracotta text-white shadow-sm">
+          Inicio
+        </button>
+        <button id="nav-info" onclick="navigateTo('info')" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-sm font-bold transition text-warmCharcoal hover:bg-warmCharcoal/10">
+          Información de la Prueba
+        </button>
+        <button id="nav-simulacro" onclick="navigateTo('simulacro')" class="nav-btn px-3 sm:px-4 py-2 rounded-xl text-sm font-bold transition bg-emeraldBo text-white hover:bg-emerald-800 shadow-sm flex items-center gap-1.5">
+          <!-- Icono SVG Reloj -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          Simulacro (100 Preg.)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 w-full">
+
+    <!-- ==================== SECCIÓN 1: INICIO ==================== -->
+    <section id="section-inicio" class="section-view active">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-12 sm:pb-16">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ochre/20 text-warmCharcoal border border-ochre/40 text-xs sm:text-sm font-extrabold">
+              <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+              4 Componentes Oficiales • 100 Preguntas • 120 Minutos
+            </div>
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-warmCharcoal leading-tight">
+              Prepárate para tu ingreso a las <span class="text-terracotta">ESFM</span> de Bolivia
+            </h1>
+            <p class="text-base sm:text-lg text-warmMuted leading-relaxed">
+              Las <strong>Escuelas Superiores de Formación de Maestros (ESFM)</strong> son las instituciones estatales encargadas de formar a las maestras y maestros del Sistema Educativo Plurinacional. Entrena con este simulacro interactivo con cronómetro real, guardado automático y sustento técnico en cada pregunta.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button onclick="navigateTo('simulacro')" class="px-6 py-3.5 rounded-2xl bg-terracotta hover:bg-terracottaDark text-white font-display font-semibold text-base sm:text-lg shadow-lg shadow-terracotta/25 transition transform hover:-translate-y-0.5 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                Comenzar Simulacro
+              </button>
+              <button onclick="navigateTo('info')" class="px-6 py-3.5 rounded-2xl bg-beigeCard hover:bg-white text-textileBlue border-2 border-textileBlue/25 font-bold text-base transition">
+                Ver Estructura de la Prueba
+              </button>
+            </div>
+
+            <!-- Aviso de práctica independiente -->
+            <div class="bg-beigeCard border-l-4 border-ochre rounded-2xl p-4 text-xs sm:text-sm text-warmMuted">
+              <strong class="text-warmCharcoal">Aviso de práctica independiente:</strong> Esta plataforma es un simulacro didáctico elaborado con fines de estudio y orientación vocacional. No constituye un portal oficial ni representa al Ministerio de Educación de Bolivia.
+            </div>
+          </div>
+
+          <!-- Panel SVG Cultural (sin imágenes externas) -->
+          <div class="lg:col-span-5">
+            <div class="bg-beigeCard rounded-3xl p-6 sm:p-8 border border-warmCharcoal/10 shadow-lg space-y-5">
+              <div class="flex items-center justify-between border-b border-warmCharcoal/10 pb-4">
+                <div>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-textileBlue">Identidad Pedagógica</span>
+                  <h2 class="font-display text-2xl font-bold text-warmCharcoal">Vocación y Rigor</h2>
+                </div>
+                <!-- Acento andino SVG -->
+                <svg class="w-10 h-10 text-terracotta" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="20,4 36,20 20,36 4,20" class="fill-ochre/20" />
+                  <polygon points="20,11 29,20 20,29 11,20" class="fill-terracotta/25" />
+                  <circle cx="20" cy="20" r="3" class="fill-textileBlue" />
+                </svg>
+              </div>
+              <div class="grid grid-cols-2 gap-3.5">
+                <div class="bg-white rounded-2xl p-4 border border-warmCharcoal/10">
+                  <div class="w-9 h-9 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                  </div>
+                  <div class="font-display font-bold text-lg text-warmCharcoal">25 Preg.</div>
+                  <div class="text-xs text-warmMuted font-semibold">Comprensión Lectora</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-warmCharcoal/10">
+                  <div class="w-9 h-9 rounded-xl bg-ochre/20 text-amber-800 flex items-center justify-center mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"/>
+                    </svg>
+                  </div>
+                  <div class="font-display font-bold text-lg text-warmCharcoal">25 Preg.</div>
+                  <div class="text-xs text-warmMuted font-semibold">Razonamiento Lógico</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-warmCharcoal/10">
+                  <div class="w-9 h-9 rounded-xl bg-textileBlue/15 text-textileBlue flex items-center justify-center mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                  </div>
+                  <div class="font-display font-bold text-lg text-warmCharcoal">25 Preg.</div>
+                  <div class="text-xs text-warmMuted font-semibold">Conocimientos Generales</div>
+                </div>
+                <div class="bg-white rounded-2xl p-4 border border-warmCharcoal/10">
+                  <div class="w-9 h-9 rounded-xl bg-emeraldBo/15 text-emeraldBo flex items-center justify-center mb-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                  </div>
+                  <div class="font-display font-bold text-lg text-warmCharcoal">25 Preg.</div>
+                  <div class="text-xs text-warmMuted font-semibold">Socioemocionales</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="aguayo-stripe-thin"></div>
+    </section>
+
+    <!-- ==================== SECCIÓN 2: INFORMACIÓN DE LA PRUEBA ==================== -->
+    <section id="section-info" class="section-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-10">
+        <div class="space-y-3 max-w-3xl">
+          <span class="inline-block px-3 py-1 rounded-full bg-emeraldBo/15 text-emeraldBo text-xs font-extrabold uppercase tracking-wider">Estructura de Evaluación</span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-warmCharcoal">Información de la Prueba</h1>
+          <p class="text-warmMuted text-base leading-relaxed">
+            El simulacro reúne <strong>100 preguntas de opción múltiple</strong> (4 alternativas: A, B, C y D) distribuidas en <strong>4 componentes de 25 preguntas cada uno</strong>, con una duración referencial de <strong>120 minutos</strong>.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-beigeCard rounded-3xl p-6 border-t-4 border-terracotta shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-bold text-warmCharcoal">1. Comprensión Lectora</h2>
+              <span class="px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-extrabold">25 preguntas</span>
+            </div>
+            <p class="text-sm text-warmMuted leading-relaxed">
+              Lectura literal, inferencial y crítica sobre temas ambientales, brecha digital, ciencia, salud y tecnología aplicada a la educación.
+            </p>
+          </div>
+
+          <div class="bg-beigeCard rounded-3xl p-6 border-t-4 border-ochre shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-bold text-warmCharcoal">2. Razonamiento Lógico</h2>
+              <span class="px-3 py-1 rounded-full bg-ochre/20 text-amber-800 text-xs font-extrabold">25 preguntas</span>
+            </div>
+            <p class="text-sm text-warmMuted leading-relaxed">
+              Sucesiones numéricas y alfabéticas, proporcionalidad, porcentajes, combinatoria, lógica proposicional y resolución de problemas.
+            </p>
+          </div>
+
+          <div class="bg-beigeCard rounded-3xl p-6 border-t-4 border-textileBlue shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-bold text-warmCharcoal">3. Conocimientos Generales</h2>
+              <span class="px-3 py-1 rounded-full bg-textileBlue/15 text-textileBlue text-xs font-extrabold">25 preguntas</span>
+            </div>
+            <p class="text-sm text-warmMuted leading-relaxed">
+              Física, Matemática, Química, Geografía de Bolivia, Psicología, Filosofía, Historia de Bolivia, Biología, Técnica Tecnológica y Lenguaje.
+            </p>
+          </div>
+
+          <div class="bg-beigeCard rounded-3xl p-6 border-t-4 border-emeraldBo shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display text-xl font-bold text-warmCharcoal">4. Habilidades Socioemocionales</h2>
+              <span class="px-3 py-1 rounded-full bg-emeraldBo/15 text-emeraldBo text-xs font-extrabold">25 preguntas</span>
+            </div>
+            <p class="text-sm text-warmMuted leading-relaxed">
+              Casos de empatía, ética docente, mediación de conflictos, inclusión, comunicación asertiva y convivencia escolar.
+            </p>
+          </div>
+        </div>
+
+        <!-- En qué te ayuda este simulacro -->
+        <div class="bg-beigeCard rounded-3xl p-6 sm:p-8 border border-warmCharcoal/10 shadow-sm space-y-4">
+          <h2 class="font-display text-2xl font-bold text-warmCharcoal">¿En qué te ayuda este simulacro?</h2>
+          <div class="grid sm:grid-cols-3 gap-5 text-sm text-warmMuted">
+            <div class="bg-white rounded-2xl p-4 border border-warmCharcoal/10 space-y-1">
+              <div class="font-display font-bold text-terracotta text-base">Ritmo y resistencia</div>
+              <p>Entrena tu concentración durante 120 minutos con alerta visual en los últimos 10 minutos y guardado automático en el navegador.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-warmCharcoal/10 space-y-1">
+              <div class="font-display font-bold text-textileBlue text-base">Diagnóstico por área</div>
+              <p>Visualiza tu puntaje exacto por componente y el tiempo empleado al terminar la prueba.</p>
+            </div>
+            <div class="bg-white rounded-2xl p-4 border border-warmCharcoal/10 space-y-1">
+              <div class="font-display font-bold text-emeraldBo text-base">Sustento en revisión</div>
+              <p>Filtra todas, correctas o incorrectas para entender el razonamiento detrás de cada respuesta.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECCIÓN 3: SIMULACRO (100 PREGUNTAS) ==================== -->
+    <section id="section-simulacro" class="section-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- Barra superior de control -->
+        <div class="bg-beigeCard rounded-3xl p-4 sm:p-5 border border-warmCharcoal/10 shadow-sm mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div id="timer-badge" class="px-4 py-2 rounded-2xl bg-textileBlue text-white font-display font-bold text-lg sm:text-xl flex items-center gap-2 shadow-sm">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              <span id="timer-display">02:00:00</span>
+            </div>
+            <button id="btn-pause-timer" onclick="togglePauseTimer()" class="px-3.5 py-2 rounded-xl bg-white border border-warmCharcoal/15 text-xs sm:text-sm font-bold text-warmCharcoal hover:bg-beigeBg transition">
+              Pausar
+            </button>
+          </div>
+
+          <div class="flex-1 min-w-[200px] max-w-md">
+            <div class="flex justify-between text-xs font-extrabold text-warmMuted mb-1">
+              <span id="progress-label">Respondidas: 0 / 100</span>
+              <span id="progress-percent">0%</span>
+            </div>
+            <div class="w-full h-3 bg-warmCharcoal/10 rounded-full overflow-hidden">
+              <div id="progress-bar" class="h-full bg-emeraldBo rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <button onclick="openConfirmFinishModal()" class="px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm shadow-md transition">
+            Finalizar
+          </button>
+        </div>
+
+        <!-- Vista activa del examen -->
+        <div id="exam-active-container" class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 bg-beigeCard rounded-3xl p-5 sm:p-8 border border-warmCharcoal/10 shadow-sm space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-warmCharcoal/10 pb-4">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="q-number-badge" class="px-3 py-1 rounded-full bg-warmCharcoal text-white text-xs font-extrabold">Pregunta 1 de 100</span>
+                <span id="q-component-badge" class="px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-extrabold">Comprensión Lectora</span>
+              </div>
+              <span id="q-topic-label" class="text-xs font-bold text-warmMuted"></span>
+            </div>
+
+            <div id="q-passage-box" class="hidden bg-white border-l-4 border-ochre rounded-2xl p-4 sm:p-5 text-sm text-warmCharcoal/90 leading-relaxed shadow-sm">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Texto de referencia completo</p>
+                <button id="btn-toggle-passage" type="button" onclick="togglePassageBox()" class="px-2.5 py-1 rounded-lg bg-beigeBg hover:bg-ochre/20 text-xs font-extrabold text-warmCharcoal transition">
+                  Ocultar lectura
+                </button>
+              </div>
+              <div id="q-passage-scroll" class="max-h-60 overflow-y-auto pr-2 space-y-2.5">
+                <p id="q-passage-text" class="whitespace-pre-line"></p>
+              </div>
+            </div>
+
+            <h2 id="q-text" class="text-lg sm:text-xl font-bold text-warmCharcoal leading-snug"></h2>
+            <div id="q-options" class="space-y-3"></div>
+
+            <div class="flex items-center justify-between pt-4 border-t border-warmCharcoal/10 gap-3">
+              <button id="btn-prev" onclick="prevQuestion()" class="px-5 py-2.5 rounded-xl bg-white border border-warmCharcoal/15 text-warmCharcoal font-bold text-sm hover:bg-beigeBg transition disabled:opacity-40 disabled:cursor-not-allowed">
+                Anterior
+              </button>
+              <button onclick="clearCurrentAnswer()" class="px-3 py-2 rounded-xl text-xs font-bold text-warmMuted hover:text-terracotta transition">
+                Limpiar
+              </button>
+              <button id="btn-next" onclick="nextQuestion()" class="px-5 py-2.5 rounded-xl bg-textileBlue hover:bg-blue-900 text-white font-bold text-sm shadow-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                Siguiente
+              </button>
+            </div>
+          </div>
+
+          <!-- Mapa interactivo 1-100 -->
+          <div class="lg:col-span-4 bg-beigeCard rounded-3xl p-5 border border-warmCharcoal/10 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display text-lg font-bold text-warmCharcoal">Mapa 1–100</h3>
+              <span class="text-xs font-bold text-warmMuted">Guardado auto.</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 text-xs font-bold">
+              <button onclick="jumpToIndex(0)" class="px-2 py-1.5 rounded-lg bg-terracotta/15 text-terracotta hover:bg-terracotta/25 transition">Lectora (1–25)</button>
+              <button onclick="jumpToIndex(25)" class="px-2 py-1.5 rounded-lg bg-ochre/20 text-amber-800 hover:bg-ochre/30 transition">Lógico (26–50)</button>
+              <button onclick="jumpToIndex(50)" class="px-2 py-1.5 rounded-lg bg-textileBlue/15 text-textileBlue hover:bg-textileBlue/25 transition">Generales (51–75)</button>
+              <button onclick="jumpToIndex(75)" class="px-2 py-1.5 rounded-lg bg-emeraldBo/15 text-emeraldBo hover:bg-emeraldBo/25 transition">Socioem. (76–100)</button>
+            </div>
+
+            <div class="flex flex-wrap gap-3 text-[11px] font-bold text-warmMuted pt-1">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emeraldBo inline-block"></span> Respondida</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-terracotta inline-block"></span> Actual</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-warmCharcoal/20 inline-block"></span> Pendiente</span>
+            </div>
+
+            <div id="question-map-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 max-h-[420px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Panel de Resultados -->
+        <div id="exam-results-container" class="hidden space-y-8">
+          <div class="bg-beigeCard rounded-3xl p-6 sm:p-10 border border-warmCharcoal/10 shadow-md text-center space-y-4">
+            <span class="inline-block px-4 py-1 rounded-full bg-ochre/20 text-amber-900 text-xs font-extrabold uppercase tracking-wider">Diagnóstico del Simulacro</span>
+            <h2 id="res-title" class="font-display text-3xl sm:text-4xl font-bold text-warmCharcoal">Resultado Final</h2>
+            <p id="res-message" class="text-warmMuted max-w-2xl mx-auto text-sm sm:text-base"></p>
+
+            <div class="flex flex-wrap justify-center gap-4 pt-2">
+              <div class="bg-white rounded-2xl px-6 py-4 border border-warmCharcoal/10 shadow-sm">
+                <div class="text-xs font-bold text-warmMuted uppercase">Puntaje</div>
+                <div id="res-score" class="font-display text-4xl font-bold text-terracotta">0 / 100</div>
+              </div>
+              <div class="bg-white rounded-2xl px-6 py-4 border border-warmCharcoal/10 shadow-sm">
+                <div class="text-xs font-bold text-warmMuted uppercase">Porcentaje</div>
+                <div id="res-percent" class="font-display text-4xl font-bold text-emeraldBo">0%</div>
+              </div>
+              <div class="bg-white rounded-2xl px-6 py-4 border border-warmCharcoal/10 shadow-sm">
+                <div class="text-xs font-bold text-warmMuted uppercase">Tiempo usado</div>
+                <div id="res-time-used" class="font-display text-3xl font-bold text-textileBlue pt-1">00:00:00</div>
+              </div>
+            </div>
+
+            <div class="pt-4 flex flex-wrap justify-center gap-3">
+              <button onclick="resetAndRestartExam()" class="px-6 py-3 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-bold shadow-md transition">
+                Reiniciar Simulacro
+              </button>
+              <a href="#review-section" class="px-6 py-3 rounded-xl bg-textileBlue hover:bg-blue-900 text-white font-bold shadow-md transition">
+                Ver Revisión con Sustento
+              </a>
+            </div>
+          </div>
+
+          <div class="bg-beigeCard rounded-3xl p-6 sm:p-8 border border-warmCharcoal/10 shadow-sm space-y-5">
+            <h3 class="font-display text-2xl font-bold text-warmCharcoal">Desglose por Componente</h3>
+            <div id="res-bars-container" class="space-y-4"></div>
+            <p class="pt-2 text-xs sm:text-sm text-warmMuted text-center border-t border-warmCharcoal/10">
+              Si deseas más material de práctica, puedes escribir por
+              <a id="results-wa-link" target="_blank" rel="noopener noreferrer" class="underline font-bold text-textileBlue hover:text-terracotta transition">WhatsApp</a>.
+            </p>
+          </div>
+
+          <!-- Revisión filtrable -->
+          <div id="review-section" class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="font-display text-2xl font-bold text-warmCharcoal">Revisión Detallada</h3>
+              <div class="flex flex-wrap gap-2">
+                <button id="rev-btn-all" onclick="renderReviewList('all')" class="rev-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-warmCharcoal text-white">Todas</button>
+                <button id="rev-btn-correct" onclick="renderReviewList('correct')" class="rev-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-warmCharcoal/15 text-emeraldBo">Correctas</button>
+                <button id="rev-btn-wrong" onclick="renderReviewList('wrong')" class="rev-filter px-3 py-1.5 rounded-xl text-xs font-bold bg-white border border-warmCharcoal/15 text-terracotta">Incorrectas</button>
+              </div>
+            </div>
+            <div id="review-list" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal de Confirmación (sin alert/confirm nativos) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-beigeCard rounded-3xl max-w-md w-full p-6 shadow-2xl border border-warmCharcoal/10 space-y-4">
+      <h3 class="font-display text-2xl font-bold text-warmCharcoal">¿Finalizar el simulacro?</h3>
+      <p id="confirm-modal-text" class="text-sm text-warmMuted leading-relaxed"></p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="closeConfirmFinishModal()" class="px-4 py-2.5 rounded-xl bg-white border border-warmCharcoal/15 text-warmCharcoal font-bold text-sm hover:bg-beigeBg transition">
+          Cancelar
+        </button>
+        <button onclick="finishExam()" class="px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracottaDark text-white font-bold text-sm shadow-md transition">
+          Calificar ahora
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="mt-auto">
+    <div class="aguayo-stripe-thin"></div>
+    <div class="bg-warmCharcoal text-beigeBg/85 py-6 px-4 text-center text-xs sm:text-sm space-y-1.5">
+      <p class="font-bold text-white">Simulacro ESFM Bolivia • Práctica Académica Independiente</p>
+      <p>
+        Si deseas más material de práctica, puedes escribir por
+        <a data-wa-link data-wa-msg="Hola, deseo consultar por más material del Simulacro ESFM Bolivia." target="_blank" rel="noopener noreferrer" class="underline font-bold text-ochre hover:text-amber-300">
+          WhatsApp
+        </a>.
+      </p>
+      <p class="text-white/65">Sitio no oficial con fines educativos. No se distribuyen archivos descargables desde esta página.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Configuración única de WhatsApp
+    const WHATSAPP_NUMBER = "59170000000";
+    const STORAGE_KEY = "simulacro_esfm_bolivia_state_v1";
+    const TOTAL_SECONDS = 120 * 60;
+
+    function buildWhatsAppUrl(message) {
+      const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
+      return "https://" + "wa.me/" + cleanNumber + "?text=" + encodeURIComponent(message);
+    }
+
+    function hydrateWhatsAppLinks() {
+      document.querySelectorAll("[data-wa-link]").forEach(el => {
+        const msg = el.getAttribute("data-wa-msg") || "Hola, quiero más información del Simulacro ESFM Bolivia.";
+        el.setAttribute("href", buildWhatsAppUrl(msg));
+      });
+    }
+
+    // Textos de lectura (Comprensión Lectora 1-25)
+    const PASSAGES = {
+      deforestacion:
+        "En las laderas andinas y valles interandinos de Bolivia, la deforestación sostenida altera el balance energético superficial, representado de forma simplificada por Q = R - G - H - LE, donde Q es la energía neta disponible, R es la radiación neta, G es el flujo de calor hacia el suelo, H es el calor sensible que calienta el aire y LE es el calor latente asociado a la evapotranspiración.\n\nCuando se pierde cobertura arbórea y matorral nativo, el suelo queda más expuesto a la radiación directa y disminuye drásticamente la capacidad de retención hídrica de la cuenca. Al reducirse la evapotranspiración (LE), una mayor proporción de la energía solar se convierte en calor sensible (H), elevando las temperaturas diurnas locales, intensificando las heladas nocturnas fuera de temporada y debilitando la recarga de vertientes utilizadas por comunidades campesinas.",
+      brecha:
+        "El despliegue de plataformas educativas digitales en Bolivia enfrenta contrastes territoriales marcados. Mientras cerca del 71% de los hogares urbanos reporta acceso a internet, en las áreas rurales el porcentaje desciende alrededor del 33%, a lo que se suman cortes eléctricos intermitentes, equipos compartidos entre varios hermanos y costos de datos móviles difíciles de sostener.\n\nPor ello, los especialistas en política educativa coinciden en que la digitalización no puede sustituir por sí sola a la escuela ni exigir conectividad permanente. Las estrategias más equitativas combinan guías impresas contextualizadas, repositorios descargables sin conexión, radios comunitarias y acompañamiento docente presencial para evitar que la brecha tecnológica se convierta en deserción escolar.",
+      internet:
+        "La incorporación de internet en Bolivia comenzó a consolidarse a mediados de los años noventa —con hitos académicos impulsados desde la Universidad Mayor de San Andrés (UMSA) y redes científicas iniciales— antes de expandirse hacia proveedores comerciales y, más tarde, hacia redes móviles de banda ancha.\n\nEn sus primeras etapas, el ancho de banda era reducido y se destinaba principalmente a correo institucional, intercambio de artículos y proyectos universitarios. Con la masificación de los teléfonos inteligentes y la fibra óptica, el acceso se volvió cotidiano en oficinas, aulas y hogares, aunque la calidad y el precio del servicio siguen siendo desiguales entre capitales departamentales y municipios dispersos.",
+      ia_educacion:
+        "La integración de inteligencia artificial en las unidades educativas plantea un dilema pedagógico central. Cuando el estudiantado utiliza sistemas generativos de manera acrítica para delegar redacciones, resúmenes o cálculos sin comprender el proceso, puede aumentar la saturación superficial o debilitar la práctica de razonamiento autónomo y la consolidación de redes asociativas propias del aprendizaje profundo.\n\nEn cambio, cuando el docente diseña consignas guiadas —por ejemplo, pedir a la herramienta que formule preguntas socráticas, proponga contraejemplos o explique un error conceptual tras un intento previo del estudiante—, la tecnología funciona como andamiaje interactivo y refuerza la metacognición.",
+      vectores:
+        "El cambio climático global y regional modifica los patrones de temperatura, humedad y precipitación, lo que a su vez altera la distribución geográfica de vectores biológicos como el mosquito Aedes aegypti y otros transmisores de arbovirus o malaria.\n\nEn países con diversidad altitudinal como Bolivia, el calentamiento progresivo de valles templados y piedemontes amplía las ventanas estacionales de reproducción del vector. En consecuencia, la prevención sanitaria exige articular vigilancia epidemiológica, eliminación de criaderos domiciliarios, educación comunitaria y coordinación intersectorial entre salud y educación.",
+      economia:
+        "La economía circular propone transitar desde el modelo lineal de extraer, producir, usar y desechar hacia sistemas donde los materiales conserven su valor el mayor tiempo posible. Un indicador ilustrativo es la tasa de circularidad R = (Materiales reutilizados + reciclados) / (Total consumido), donde valores cercanos a 1 reflejan mayor cierre de ciclos.\n\nEn el ámbito municipal y escolar, alcanzar una mayor circularidad requiere separación en origen, reparación de equipos, compostaje de residuos orgánicos y compras públicas sostenibles. Sin embargo, el reciclaje por sí solo no basta si el diseño de envases impide su separación o si el consumo total crece sin control.",
+      antibioticos:
+        "La resistencia antimicrobiana ocurre cuando bacterias, virus, hongos o parásitos evolucionan y dejan de responder a los fármacos diseñados para eliminarlos. En la atención primaria, la automedicación con antibióticos sobrantes, el uso para cuadros virales comunes y el abandono del tratamiento apenas desaparecen los síntomas aceleran la selección de cepas resistentes.\n\nEste fenómeno convierte infecciones antes manejables en cuadros prolongados, encarece las internaciones hospitalarias y reduce el margen de seguridad de cirugías o tratamientos oncológicos. Su contención depende tanto de la prescripción responsable como de la alfabetización sanitaria de las familias.",
+      glaciares:
+        "Los glaciares tropicales de la Cordillera Real y el Altiplano funcionan como reguladores hídricos estacionales. Su evolución puede resumirse mediante el balance de masa glaciar B = C - M, donde C representa la acumulación (nevadas y precipitación sólida) y M representa la ablación (fusión, sublimación y desprendimiento).\n\nCuando M supera de forma persistente a C durante varios años consecutivos, el glaciar retrocede y adelgaza. Aunque el deshielo acelerado puede incrementar transitoriamente el caudal en épocas secas, a mediano plazo reduce la reserva disponible para el consumo humano, el riego agrícola y la generación hidroeléctrica de ciudades como La Paz y El Alto.",
+      iag:
+        "Los modelos actuales de inteligencia artificial generativa (IAG) se apoyan en arquitecturas como Transformer y mecanismos de atención que les permiten identificar patrones estadísticos en grandes volúmenes de texto, código o imagen y redactar respuestas verosímiles.\n\nNo obstante, predecir la continuación más probable de una secuencia no equivale a comprender la realidad ni a consultar una base de hechos verificada. Por ello, los sistemas de IAG pueden presentar 'alucinaciones' —afirmaciones plausibles pero falsas o desactualizadas—, lo que hace indispensable la verificación de fuentes y el criterio profesional del usuario."
+    };
+
+    // 100 preguntas distribuidas en 4 bloques de 25
+    const QUESTIONS = [
+      // 1-25 Comprensión Lectora
+      { comp: "Comprensión Lectora", topic: "Deforestación", passage: PASSAGES.deforestacion, q: "De acuerdo con el texto sobre deforestación andina y el balance energético Q = R - G - H - LE, ¿qué cadena causal completa ocurre cuando una ladera pierde su cobertura arbórea?", options: ["Aumenta la evapotranspiración (LE), baja el calor sensible (H) y se enfría el suelo de forma permanente", "Disminuye la evapotranspiración (LE) y aumenta el calor sensible (H), elevando la temperatura diurna local, intensificando heladas y debilitando la recarga de vertientes", "Se anula la radiación neta (R) y se duplica la retención hídrica de la cuenca", "Se estabiliza el flujo G y desaparecen las heladas fuera de temporada"], ans: 1, sustento: "El texto vincula la pérdida de cobertura arbórea con una menor evapotranspiración (LE), un mayor calor sensible (H), temperaturas diurnas más altas, heladas fuera de temporada y menor recarga hídrica." },
+      { comp: "Comprensión Lectora", topic: "Deforestación", passage: PASSAGES.deforestacion, q: "En el modelo del balance energético superficial Q = R - G - H - LE descrito en el primer párrafo, ¿qué proceso físico identifica exactamente el término LE?", options: ["El calor latente vinculado a la evapotranspiración de la cobertura vegetal y el suelo", "La fracción de luz solar reflejada por las nubes altas", "La conductividad térmica de las rocas ígneas", "La presión atmosférica promedio del altiplano"], ans: 0, sustento: "El primer párrafo define explícitamente LE como el calor latente asociado a la evapotranspiración." },
+      { comp: "Comprensión Lectora", topic: "Deforestación", passage: PASSAGES.deforestacion, q: "Considerando la relación entre cobertura vegetal, retención hídrica y microclima en los valles interandinos, ¿cuál es la intención comunicativa principal del fragmento?", options: ["Promover la explotación maderera en valles interandinos", "Explicar cómo la deforestación andina altera el balance energético, intensifica extremos térmicos y debilita la disponibilidad hídrica local", "Comparar el relieve del Altiplano con la Amazonía baja", "Describir técnicas de riego tecnificado en invernaderos"], ans: 1, sustento: "El fragmento articula la pérdida de bosque, la redistribución de energía entre LE y H y el impacto sobre vertientes campesinas." },
+      { comp: "Comprensión Lectora", topic: "Brecha digital", passage: PASSAGES.brecha, q: "A partir de los datos de brecha de conectividad reportados en el texto (71% urbano frente a 33% rural), ¿cuál es la diferencia porcentual de acceso a internet entre ambos ámbitos?", options: ["28 puntos porcentuales", "33 puntos porcentuales", "38 puntos porcentuales", "42 puntos porcentuales"], ans: 2, sustento: "La resta directa entre el 71% de hogares urbanos y el 33% de hogares rurales arroja 38 puntos porcentuales." },
+      { comp: "Comprensión Lectora", topic: "Brecha digital", passage: PASSAGES.brecha, q: "Tomando en cuenta los cortes eléctricos, equipos compartidos y costos de datos señalados en el texto, ¿qué riesgo educativo se produce si la enseñanza exige conectividad permanente?", options: ["La saturación de plataformas en las ciudades capitales", "El riesgo de deserción o exclusión escolar al convertir la brecha de conectividad en barrera de continuidad", "La desaparición de los libros de texto en secundaria", "La reducción automática de la matrícula urbana"], ans: 1, sustento: "El segundo párrafo advierte que exigir conectividad continua frente a la desigualdad territorial puede derivar en deserción escolar." },
+      { comp: "Comprensión Lectora", topic: "Brecha digital", passage: PASSAGES.brecha, q: "Según las recomendaciones de equidad del texto frente a la brecha de conectividad, ¿qué estrategia es más adecuada para una unidad educativa rural?", options: ["Exigir entregas semanales solo por videollamada", "Combinar guías impresas contextualizadas, repositorios sin conexión, radios comunitarias y acompañamiento docente presencial", "Suspender las evaluaciones hasta que se instale fibra óptica", "Reemplazar la planificación docente por videos en línea"], ans: 1, sustento: "El texto sostiene que las soluciones híbridas y offline evitan que la falta de red interrumpa el aprendizaje." },
+      { comp: "Comprensión Lectora", topic: "Internet en Bolivia", passage: PASSAGES.internet, q: "En el relato sobre la evolución del internet y las redes en Bolivia, ¿qué etapa y actor académico se destacan en su consolidación inicial?", options: ["La década de 1980 con redes comerciales privadas", "Mediadios de los años noventa, con impulso académico de la UMSA y redes científicas iniciales antes de la expansión comercial y móvil", "El año 2010 con el lanzamiento de telefonía 2G", "Finales de los años setenta con enlaces satelitales domésticos"], ans: 1, sustento: "El primer párrafo ubica el inicio en los años noventa con participación de la UMSA y redes científicas." },
+      { comp: "Comprensión Lectora", topic: "Internet en Bolivia", passage: PASSAGES.internet, q: "De acuerdo con la descripción de las primeras etapas de conectividad en el texto, ¿a qué usos se destinaba principalmente el ancho de banda limitado?", options: ["Transmisión continua de video en alta definición", "Correo institucional, intercambio académico y proyectos universitarios de investigación", "Comercio electrónico masivo en mercados rurales", "Almacenamiento en la nube para telefonía móvil"], ans: 1, sustento: "El texto indica que el ancho de banda reducido servía sobre todo para correo institucional y proyectos universitarios." },
+      { comp: "Comprensión Lectora", topic: "Internet en Bolivia", passage: PASSAGES.internet, q: "Pese a la evolución del internet hacia fibra óptica y redes móviles (y los retos de despliegue de alta velocidad tipo 5G), ¿qué asimetría persiste según el texto?", options: ["La imposibilidad de usar correo electrónico en colegios", "La desigualdad en calidad, cobertura y costo del servicio entre capitales y municipios dispersos", "La prohibición del uso de fibra óptica en universidades", "La falta de interés por los teléfonos inteligentes"], ans: 1, sustento: "El cierre del texto señala que la calidad y el precio siguen siendo desiguales según el territorio." },
+      { comp: "Comprensión Lectora", topic: "IA en aula", passage: PASSAGES.ia_educacion, q: "En el debate sobre IA en educación y participación ciudadana informada, ¿en qué condición el uso de sistemas generativos empobrece el proceso formativo según el texto?", options: ["Cuando el docente revisa borradores con rúbricas", "Cuando el estudiantado delega por completo redacciones, resúmenes o cálculos sin esfuerzo previo ni comprensión", "Cuando se solicita a la herramienta que formule preguntas guiadas", "Cuando se contrastan dos respuestas generadas en clase"], ans: 1, sustento: "El primer párrafo advierte que el uso acrítico debilita el razonamiento autónomo y el aprendizaje profundo." },
+      { comp: "Comprensión Lectora", topic: "IA en aula", passage: PASSAGES.ia_educacion, q: "A partir de las consignas pedagógicas descritas en el segundo párrafo, ¿qué rol docente convierte a la IA en un recurso formativo en el aula?", options: ["Usarla como sustituto de la evaluación diagnóstica", "Diseñar andamiajes con preguntas socráticas, contraejemplos y revisión tras un intento previo del estudiante", "Permitir que responda exámenes sin supervisión", "Limitarla a copiar definiciones de enciclopedias"], ans: 1, sustento: "El texto propone consignas guiadas y retroalimentación posterior al intento propio para fortalecer la metacognición." },
+      { comp: "Comprensión Lectora", topic: "IA en aula", passage: PASSAGES.ia_educacion, q: "Contrastando el uso mecánico con el trabajo guiado en el texto, ¿qué rasgo define mejor el 'aprendizaje profundo' y el criterio crítico?", options: ["La velocidad para entregar un texto extenso", "La elaboración personal, el contraste de evidencias y la comprensión del procedimiento seguido", "La memorización literal de párrafos generados", "La ausencia de errores ortográficos automáticos"], ans: 1, sustento: "El texto asocia el aprendizaje profundo con la autonomía cognitiva y la verificación de lo producido." },
+      { comp: "Comprensión Lectora", topic: "Vectores", passage: PASSAGES.vectores, q: "Dentro del análisis de cambio climático y salud pública del texto, ¿qué especie se menciona como vector biológico sensible a variaciones térmicas?", options: ["Aedes aegypti", "Drosophila melanogaster", "Apis mellifera", "Bombyx mori"], ans: 0, sustento: "El primer párrafo identifica explícitamente a Aedes aegypti como ejemplo de vector." },
+      { comp: "Comprensión Lectora", topic: "Vectores", passage: PASSAGES.vectores, q: "Considerando la geografía de Bolivia y los cambios de temperatura y humedad descritos, ¿cómo afecta el calentamiento progresivo a la dinámica de vectores?", options: ["Elimina por completo los criaderos en zonas tropicales", "Amplía las ventanas estacionales y altitudinales de reproducción en valles templados y piedemontes", "Hace innecesaria la vigilancia epidemiológica municipal", "Reduce la humedad ambiental en todos los valles"], ans: 1, sustento: "El segundo párrafo explica que el calentamiento extiende las zonas y temporadas propicias para el vector." },
+      { comp: "Comprensión Lectora", topic: "Vectores", passage: PASSAGES.vectores, q: "Según el cierre del fragmento sobre vectores y cambio climático, ¿qué enfoque preventivo es indispensable para reducir el riesgo sanitario?", options: ["Actuar únicamente mediante campañas publicitarias radiales", "Articular vigilancia epidemiológica, eliminación de criaderos, educación comunitaria y coordinación intersectorial", "Trasladar las escuelas fuera de los valles templados", "Esperar brotes masivos antes de intervenir"], ans: 1, sustento: "El texto concluye que la prevención exige salud, educación y comunidad actuando de forma coordinada." },
+      { comp: "Comprensión Lectora", topic: "Economía circular", passage: PASSAGES.economia, q: "En el indicador de economía circular R = (Materiales reutilizados + reciclados) / (Total consumido), ¿qué significa un valor cercano a 1?", options: ["Que la mayor parte de los materiales consumidos se incinera sin aprovechamiento", "Que una proporción elevada de lo consumido se reutiliza o recicla cerrando ciclos materiales", "Que el consumo total de materias primas se ha reducido a cero", "Que los residuos orgánicos no pueden transformarse"], ans: 1, sustento: "Un valor próximo a 1 indica que la reutilización y el reciclaje cubren gran parte del consumo total." },
+      { comp: "Comprensión Lectora", topic: "Economía circular", passage: PASSAGES.economia, q: "A partir de las limitaciones señaladas en el segundo párrafo, ¿por qué el reciclaje por sí solo no garantiza una economía circular efectiva?", options: ["No reduce el volumen de residuos sólidos urbanos", "Porque no basta si el diseño impide separar materiales o si el volumen total de consumo crece sin control", "Solo es aplicable a metales preciosos", "Impide el compostaje de restos vegetales"], ans: 1, sustento: "El texto destaca la necesidad de separación en origen, reparación, ecodiseño y moderación del consumo." },
+      { comp: "Comprensión Lectora", topic: "Economía circular", passage: PASSAGES.economia, q: "Aplicando la fórmula R = (reutilizados + reciclados) / consumido del texto a un registro escolar de 40 kg reutilizados, 30 kg reciclados y 100 kg consumidos, ¿cuál es R?", options: ["0.30", "0.40", "0.70", "1.70"], ans: 2, sustento: "Al sustituir los datos en la fórmula: R = (40 + 30) / 100 = 0.70." },
+      { comp: "Comprensión Lectora", topic: "Antibióticos", passage: PASSAGES.antibioticos, q: "De acuerdo con la sección sobre resistencia a antibióticos en atención primaria, ¿qué conductas aceleran la selección de cepas resistentes?", options: ["La vacunación oportuna y el lavado de manos", "La automedicación con sobrantes, el uso en cuadros virales y el abandono del tratamiento antes de completarlo", "La ingesta de agua segura durante la convalecencia", "El descanso físico indicado por el médico"], ans: 1, sustento: "El primer párrafo señala esas tres prácticas como detonantes directos de la resistencia antimicrobiana." },
+      { comp: "Comprensión Lectora", topic: "Antibióticos", passage: PASSAGES.antibioticos, q: "Más allá de prolongar infecciones comunes, ¿qué impacto clínico y hospitalario advierte el segundo párrafo sobre la resistencia a antibióticos?", options: ["Porque anula el efecto de los analgésicos suaves", "Encarece las internaciones hospitalarias y reduce el margen de seguridad de cirugías o terapias oncológicas", "Porque impide el diagnóstico por laboratorio", "Porque afecta únicamente a mascotas domésticas"], ans: 1, sustento: "El texto vincula la resistencia con estancias más costosas y mayor riesgo en procedimientos médicos complejos." },
+      { comp: "Comprensión Lectora", topic: "Glaciares", passage: PASSAGES.glaciares, q: "En la ecuación del balance de masa glaciar B = C - M presentada en el texto, ¿qué evidencia un retroceso glaciar sostenido?", options: ["Que la acumulación de nieve supera ampliamente el deshielo", "Que la ablación (M) supera de forma persistente a la acumulación (C), reduciendo masa y espesor", "Que el glaciar ha alcanzado su equilibrio térmico definitivo", "Que las precipitaciones sólidas se duplicaron"], ans: 1, sustento: "Cuando M > C de manera continua, B resulta negativo y el glaciar pierde volumen." },
+      { comp: "Comprensión Lectora", topic: "Glaciares", passage: PASSAGES.glaciares, q: "Según el análisis del retroceso glaciar en la Cordillera Real y el Altiplano, ¿qué efecto hidrológico a mediano plazo se advierte?", options: ["El deshielo acelerado puede subir caudales en el corto plazo, pero reduce la reserva para agua y energía futura", "El retroceso glaciar garantiza agua ilimitada durante la sequía", "La ablación convierte el hielo en acuíferos subterráneos permanentes", "La Paz y El Alto dejan de depender de cuencas de altura"], ans: 0, sustento: "El segundo párrafo contrasta el aporte transitorio en época seca con la merma de reserva a mediano plazo." },
+      { comp: "Comprensión Lectora", topic: "Glaciares", passage: PASSAGES.glaciares, q: "En el contexto de la ecuación B = C - M del fragmento, ¿a qué procesos corresponde el término técnico 'ablación'?", options: ["La formación de cristales en la atmósfera", "La pérdida de masa glaciar mediante fusión, sublimación o desprendimiento", "La medición barométrica en estaciones meteorológicas", "La canalización de ríos hacia embalses"], ans: 1, sustento: "El texto define explícitamente M (ablación) como fusión, sublimación y desprendimiento." },
+      { comp: "Comprensión Lectora", topic: "IAG", passage: PASSAGES.iag, q: "De acuerdo con el texto sobre inteligencia artificial generativa (IAG), ¿qué base técnica explica su capacidad de redactar respuestas fluidas?", options: ["Bases de datos relacionales sin aprendizaje estadístico", "Arquitecturas como Transformer y mecanismos de atención que modelan patrones estadísticos en grandes corpus", "Reglas fijas escritas manualmente por gramáticos", "Sensores ópticos de lectura directa"], ans: 1, sustento: "El primer párrafo atribuye la generación textual a arquitecturas Transformer y atención estadística." },
+      { comp: "Comprensión Lectora", topic: "IAG", passage: PASSAGES.iag, q: "Considerando la diferencia entre predicción estadística y verificación factual en el texto, ¿por qué se exigen controles ante las 'alucinaciones' de la IAG?", options: ["Porque los modelos no pueden redactar oraciones completas", "Porque predecir la continuación más probable no garantiza veracidad ni actualidad, exigiendo criterio y fuentes", "Porque el idioma castellano no es compatible con estos sistemas", "Porque solo funcionan sin conexión a internet"], ans: 1, sustento: "El segundo párrafo explica que una redacción verosímil puede contener datos falsos o desactualizados." },
+
+      // 26-50 Razonamiento Lógico
+      { comp: "Razonamiento Lógico", topic: "Sucesiones", q: "En un taller de matemática se registra la cantidad de fichas armadas por ronda: 2, 5, 9, 14, 20, ... Siguiendo la misma regularidad, ¿cuántas fichas corresponden a la sexta ronda?", options: ["25 fichas", "26 fichas", "27 fichas", "28 fichas"], ans: 2, sustento: "Las diferencias crecen de uno en uno (+3, +4, +5, +6); la siguiente es +7, por lo que 20 + 7 = 27." },
+      { comp: "Razonamiento Lógico", topic: "Sucesiones", q: "Un proyecto de replicación comunitaria duplica el número de guías impresas cada semana: 3, 6, 12, 24, ... ¿Cuántas guías se imprimirán en la quinta semana?", options: ["36 guías", "42 guías", "48 guías", "50 guías"], ans: 2, sustento: "Es una progresión geométrica de razón 2: 24 × 2 = 48." },
+      { comp: "Razonamiento Lógico", topic: "Alfabético", q: "En una clave de aula (sin considerar la letra Ñ), se observa la secuencia A, C, F, J, O, ... ¿Qué letra continúa?", options: ["S", "T", "U", "V"], ans: 2, sustento: "Entre letras se omiten 1 (B), 2 (D,E), 3 (G,H,I), 4 (K,L,M,N); omitiendo 5 (P,Q,R,S,T) sigue U." },
+      { comp: "Razonamiento Lógico", topic: "Sucesiones", q: "Una secuencia numérica de prueba presenta los términos 2, 5, 10, 17, 26, ... ¿Cuál es el sexto término?", options: ["35", "36", "37", "39"], ans: 2, sustento: "Las diferencias son impares consecutivas (+3, +5, +7, +9); sumando +11 se obtiene 26 + 11 = 37." },
+      { comp: "Razonamiento Lógico", topic: "Sucesiones", q: "Al contar los puntos de una cuadrícula en cada paso se obtiene 2, 6, 12, 20, ... ¿Cuántos puntos tendrá el quinto paso?", options: ["28", "30", "32", "34"], ans: 1, sustento: "Las diferencias son +4, +6, +8; la siguiente es +10, por lo tanto 20 + 10 = 30." },
+      { comp: "Razonamiento Lógico", topic: "Sucesiones", q: "Un árbol de difusión escolar envía mensajes en cadenas: 5, 9, 17, 33, ... ¿Cuál es el valor que sigue en la serie?", options: ["49", "57", "65", "66"], ans: 2, sustento: "Cada incremento duplica al anterior (+4, +8, +16, +32); 33 + 32 = 65." },
+      { comp: "Razonamiento Lógico", topic: "Sucesiones", q: "Observa la sucesión 3, 8, 15, 24, 35, ... ¿Qué número ocupa la sexta posición?", options: ["46", "48", "50", "52"], ans: 1, sustento: "Los incrementos son +5, +7, +9, +11; el siguiente es +13, y 35 + 13 = 48." },
+      { comp: "Razonamiento Lógico", topic: "Reparto", q: "La dirección distribuye 48 lápices de color en partes iguales entre 6 equipos de trabajo para una feria. ¿Cuántos lápices recibe cada equipo?", options: ["6 lápices", "7 lápices", "8 lápices", "9 lápices"], ans: 2, sustento: "Dividiendo el total entre los grupos: 48 ÷ 6 = 8 lápices por equipo." },
+      { comp: "Razonamiento Lógico", topic: "Proporción", q: "En una biblioteca escolar se acomodan 84 libros en 7 estantes idénticos. Si se mantiene la misma distribución, ¿cuántos libros cabrán en 3 estantes?", options: ["24 libros", "32 libros", "36 libros", "42 libros"], ans: 2, sustento: "Cada estante contiene 84 ÷ 7 = 12 libros; en 3 estantes hay 12 × 3 = 36." },
+      { comp: "Razonamiento Lógico", topic: "Ecuaciones", q: "En un corral didáctico se contabilizan 30 cabezas y 80 patas entre gallinas y conejos. ¿Cuántos conejos hay en total?", options: ["10 conejos", "12 conejos", "15 conejos", "20 conejos"], ans: 0, sustento: "Si g + c = 30 y 2g + 4c = 80, entonces 2(30 - c) + 4c = 80 → 2c = 20 → c = 10." },
+      { comp: "Razonamiento Lógico", topic: "Combinatoria", q: "Para un debate intercursos se deben formar parejas de trabajo distintas a partir de 5 estudiantes voluntarios. ¿Cuántas parejas diferentes se pueden armar?", options: ["8 parejas", "10 parejas", "12 parejas", "20 parejas"], ans: 1, sustento: "Combinaciones sin orden: C(5,2) = (5 × 4) / 2 = 10 parejas." },
+      { comp: "Razonamiento Lógico", topic: "Deducción", q: "Si es verdadero que 'todo estudiante de sexto de secundaria cursa matemática avanzada' y que 'Ana pertenece a sexto de secundaria', ¿qué conclusión se sigue con certeza?", options: ["Ana no cursa matemática avanzada", "Ana cursa matemática avanzada", "Ana es la única estudiante que aprueba", "No es posible concluir nada sobre Ana"], ans: 1, sustento: "Es un silogismo válido: la pertenencia al conjunto garantiza el atributo común." },
+      { comp: "Razonamiento Lógico", topic: "Porcentaje", q: "Un manual de pedagogía cuesta Bs 80 y durante una feria educativa tiene un 25% de descuento. ¿Cuál es el precio final a pagar?", options: ["Bs 55", "Bs 60", "Bs 65", "Bs 70"], ans: 1, sustento: "El 25% de 80 es 20; restando el descuento: 80 - 20 = Bs 60." },
+      { comp: "Razonamiento Lógico", topic: "Sucesiones", q: "En un control de inventario decreciente se anotan 100, 90, 81, 73, ... ¿Cuál es el quinto registro?", options: ["64", "65", "66", "67"], ans: 2, sustento: "Se restan cantidades decrecientes (-10, -9, -8, -7); 73 - 7 = 66." },
+      { comp: "Razonamiento Lógico", topic: "Rendimiento", q: "Cuatro impresoras del centro de recursos imprimen 200 hojas en 5 minutos. Si funcionan 8 impresoras al mismo ritmo, ¿cuántas hojas imprimirán en 5 minutos?", options: ["300 hojas", "350 hojas", "400 hojas", "500 hojas"], ans: 2, sustento: "A tiempo constante, duplicar las impresoras duplica la producción: 200 × 2 = 400 hojas." },
+      { comp: "Razonamiento Lógico", topic: "Edades", q: "Actualmente la edad de un padre triplica la de su hijo, quien tiene 12 años. ¿Qué edad tendrá el padre dentro de 5 años?", options: ["36 años", "38 años", "41 años", "45 años"], ans: 2, sustento: "Edad actual del padre: 3 × 12 = 36 años; dentro de 5 años tendrá 36 + 5 = 41." },
+      { comp: "Razonamiento Lógico", topic: "Movimiento", q: "Un bus interprovincial recorre 180 km en 3 horas a rapidez constante. ¿Qué distancia recorrerá en 5 horas bajo las mismas condiciones?", options: ["240 km", "270 km", "300 km", "320 km"], ans: 2, sustento: "La rapidez es 180 ÷ 3 = 60 km/h; en 5 horas recorre 60 × 5 = 300 km." },
+      { comp: "Razonamiento Lógico", topic: "Promedio", q: "Tres evaluaciones formativas de un trimestre obtuvieron 70, 80 y 90 puntos. ¿Cuál es el promedio aritmético?", options: ["75 puntos", "80 puntos", "82 puntos", "85 puntos"], ans: 1, sustento: "La suma es 240 y, al dividir entre 3 pruebas, el promedio resulta 80." },
+      { comp: "Razonamiento Lógico", topic: "Fibonacci", q: "Una secuencia de planificación sigue la regla de sumar los dos términos anteriores: 1, 1, 2, 3, 5, 8, ... ¿Cuál es el séptimo término?", options: ["11", "12", "13", "14"], ans: 2, sustento: "Siguiendo la sucesión de Fibonacci, el siguiente término es 5 + 8 = 13." },
+      { comp: "Razonamiento Lógico", topic: "Fracciones", q: "En una unidad educativa de 40 estudiantes, las tres cuartas partes aprobaron el proyecto de ciencias. ¿Cuántos estudiantes aprobaron?", options: ["20 estudiantes", "25 estudiantes", "30 estudiantes", "35 estudiantes"], ans: 2, sustento: "Tres cuartos de 40 se calculan como (40 × 3) ÷ 4 = 30 estudiantes." },
+      { comp: "Razonamiento Lógico", topic: "Perímetro", q: "Se desea cercar un huerto escolar rectangular de 8 metros de largo por 6 metros de ancho. ¿Cuántos metros de malla se requieren como mínimo?", options: ["14 m", "24 m", "28 m", "48 m"], ans: 2, sustento: "El perímetro de un rectángulo es 2 × (largo + ancho) = 2 × 14 = 28 m." },
+      { comp: "Razonamiento Lógico", topic: "Orden", q: "En una competencia de lectura, María obtuvo mayor puntaje que Luis, y Pedro obtuvo menor puntaje que Luis. ¿Quién quedó en el primer lugar?", options: ["Pedro", "Luis", "María", "Empataron los tres"], ans: 2, sustento: "El orden descendente es María > Luis > Pedro, por lo que María ocupa el primer lugar." },
+      { comp: "Razonamiento Lógico", topic: "Ángulos", q: "En un reloj analógico exacto, ¿qué medida tiene el ángulo menor formado por el horario y el minutero a las 3:00 en punto?", options: ["45°", "60°", "90°", "120°"], ans: 2, sustento: "Tres divisiones horarias equivalen a 3 × 30° = 90°, es decir, un ángulo recto." },
+      { comp: "Razonamiento Lógico", topic: "Ecuaciones", q: "Al resolver la ecuación lineal 2x + 7 = 25 vinculada al cálculo de insumos, ¿cuál es el valor de x?", options: ["7", "8", "9", "11"], ans: 2, sustento: "Restando 7 a ambos lados queda 2x = 18; dividiendo entre 2, x = 9." },
+      { comp: "Razonamiento Lógico", topic: "Probabilidad", q: "Al lanzar un dado equilibrado de seis caras en una actividad de azar, ¿cuál es la probabilidad de obtener un número par?", options: ["1/6", "1/3", "1/2", "2/3"], ans: 2, sustento: "Los resultados favorables son 2, 4 y 6 (3 casos de 6 posibles): 3/6 = 1/2." },
+
+      // 51-75 Conocimientos Generales
+      { comp: "Conocimientos Generales", topic: "Física", q: "En el Sistema Internacional de Unidades, ¿con qué unidad se mide la magnitud de una fuerza aplicada sobre un cuerpo?", options: ["Joule (J)", "Newton (N)", "Watt (W)", "Pascal (Pa)"], ans: 1, sustento: "El Newton (kg·m/s²) es la unidad derivada del SI para la fuerza." },
+      { comp: "Conocimientos Generales", topic: "Física", q: "¿Qué expresión matemática representa la segunda ley de Newton para un sistema de masa constante?", options: ["F = m · a", "F = m / t", "F = v · d", "F = E / t"], ans: 0, sustento: "La fuerza neta es directamente proporcional a la masa y a la aceleración: F = m · a." },
+      { comp: "Conocimientos Generales", topic: "Física", q: "¿Qué unidad del SI corresponde a la diferencia de potencial eléctrico entre dos puntos de un circuito?", options: ["Amperio (A)", "Voltio (V)", "Ohmio (Ω)", "Julio (J)"], ans: 1, sustento: "El voltaje o diferencia de potencial eléctrico se mide en Voltios (V)." },
+      { comp: "Conocimientos Generales", topic: "Matemática", q: "En la geometría euclidiana plana, ¿cuánto suman siempre las medidas de los ángulos interiores de un triángulo?", options: ["90°", "180°", "270°", "360°"], ans: 1, sustento: "La suma de los ángulos interiores de cualquier triángulo plano es 180°." },
+      { comp: "Conocimientos Generales", topic: "Matemática", q: "¿Cuál es la raíz cuadrada principal de 144?", options: ["10", "11", "12", "14"], ans: 2, sustento: "El número positivo que elevado al cuadrado da 144 es 12." },
+      { comp: "Conocimientos Generales", topic: "Matemática", q: "Si a y b son los catetos de un triángulo rectángulo y c es su hipotenusa, ¿qué relación establece el teorema de Pitágoras?", options: ["a + b = c", "a² + b² = c²", "a² - b² = c²", "a · b = c"], ans: 1, sustento: "En todo triángulo rectángulo, el cuadrado de la hipotenusa iguala la suma de los cuadrados de los catetos." },
+      { comp: "Conocimientos Generales", topic: "Química", q: "En la tabla periódica, ¿cuál es el símbolo químico correspondiente al elemento oro?", options: ["Ag", "Au", "Fe", "Cu"], ans: 1, sustento: "El símbolo Au proviene del latín aurum." },
+      { comp: "Conocimientos Generales", topic: "Química", q: "A 25 °C, una disolución acuosa que presenta un valor de pH igual a 7 se clasifica como:", options: ["Fuertemente ácida", "Básica o alcalina", "Neutra", "Altamente oxidante"], ans: 2, sustento: "El valor 7 marca el equilibrio neutro entre concentraciones de H+ y OH-." },
+      { comp: "Conocimientos Generales", topic: "Química", q: "¿Cuál de las siguientes partículas subatómicas posee carga eléctrica negativa?", options: ["Protón", "Neutrón", "Electrón", "Núcleo atómico"], ans: 2, sustento: "El electrón tiene carga negativa (-1e), el protón positiva y el neutrón carece de carga." },
+      { comp: "Conocimientos Generales", topic: "Geografía", q: "¿Cuál es la cumbre montañosa más elevada del territorio de Bolivia?", options: ["Illimani", "Nevado Sajama", "Huayna Potosí", "Illampu"], ans: 1, sustento: "El Nevado Sajama, en el departamento de Oruro, alcanza la mayor altitud del país." },
+      { comp: "Conocimientos Generales", topic: "Geografía", q: "¿En qué departamento boliviano se localiza la mayor extensión del Salar de Uyuni?", options: ["Oruro", "Potosí", "La Paz", "Tarija"], ans: 1, sustento: "El Salar de Uyuni se ubica principalmente en el suroeste del departamento de Potosí." },
+      { comp: "Conocimientos Generales", topic: "Geografía", q: "¿Qué cuerpo lacustre de gran altitud comparten Bolivia y el Perú en el Altiplano?", options: ["Lago Poopó", "Lago Titicaca", "Laguna Colorada", "Lago Uru Uru"], ans: 1, sustento: "El lago Titicaca es el lago navegable más alto de la región y se comparte entre ambos países." },
+      { comp: "Conocimientos Generales", topic: "Psicología", q: "¿Qué psicólogo propuso la teoría de las etapas del desarrollo cognitivo (sensoriomotora, preoperacional, operacional concreta y formal)?", options: ["Sigmund Freud", "Jean Piaget", "Iván Pávlov", "B. F. Skinner"], ans: 1, sustento: "Jean Piaget sistematizó estos estadios de construcción del pensamiento." },
+      { comp: "Conocimientos Generales", topic: "Psicología", q: "¿Qué autor introdujo el concepto de Zona de Desarrollo Próximo para explicar el aprendizaje mediado socialmente?", options: ["Lev Vygotsky", "Carl Jung", "John B. Watson", "Abraham Maslow"], ans: 0, sustento: "Lev Vygotsky destacó la mediación cultural y el andamiaje en la Zona de Desarrollo Próximo." },
+      { comp: "Conocimientos Generales", topic: "Filosofía", q: "La célebre formulación 'Pienso, luego existo' se asocia principalmente con el pensamiento de:", options: ["Platón", "Aristóteles", "René Descartes", "Immanuel Kant"], ans: 2, sustento: "Descartes utilizó esa certeza como punto de partida de la filosofía moderna." },
+      { comp: "Conocimientos Generales", topic: "Filosofía", q: "¿Qué rama de la filosofía analiza el origen, los fundamentos, los métodos y los límites del conocimiento?", options: ["Ética", "Estética", "Epistemología", "Retórica"], ans: 2, sustento: "La epistemología se ocupa de la teoría y validez del conocimiento científico." },
+      { comp: "Conocimientos Generales", topic: "Historia", q: "¿En qué fecha se conmemora la firma del Acta de la Independencia de Bolivia en Chuquisaca?", options: ["16 de julio de 1809", "6 de agosto de 1825", "25 de mayo de 1809", "9 de abril de 1952"], ans: 1, sustento: "El 6 de agosto de 1825 se proclamó la independencia en la Asamblea Deliberante." },
+      { comp: "Conocimientos Generales", topic: "Historia", q: "¿En qué año ocurrió la Revolución Nacional boliviana que impulsó reformas como el voto universal y la reforma educativa?", options: ["1932", "1945", "1952", "1964"], ans: 2, sustento: "La Revolución Nacional tuvo lugar en abril de 1952." },
+      { comp: "Conocimientos Generales", topic: "Historia", q: "¿Cómo se denominó la primera institución normalista fundada en Sucre en 1909 para la formación sistemática de docentes?", options: ["Escuela Normal Mariscal Sucre", "Escuela Ayllu de Warisata", "Colegio Simón Bolívar", "Instituto Normal Ayacucho"], ans: 0, sustento: "La Escuela Normal de Sucre (luego Mariscal Sucre) inició la formación normalista estatal en 1909." },
+      { comp: "Conocimientos Generales", topic: "Biología", q: "¿Qué orgánulo celular eucariota cumple la función principal de producir ATP mediante respiración celular?", options: ["Ribosoma", "Mitocondria", "Aparato de Golgi", "Lisosoma"], ans: 1, sustento: "La mitocondria concentra las rutas de fosforilación oxidativa que sintetizan ATP." },
+      { comp: "Conocimientos Generales", topic: "Biología", q: "¿Cómo se denomina el proceso metabólico por el cual las plantas transforman energía lumínica en energía química y sintetizan glucosa?", options: ["Fermentación láctica", "Fotosíntesis", "Meiosis", "Ósmosis"], ans: 1, sustento: "La fotosíntesis utiliza luz, agua y dióxido de carbono para producir carbohidratos y oxígeno." },
+      { comp: "Conocimientos Generales", topic: "Tecnología", q: "En arquitectura informática, ¿qué tipo de memoria almacena datos e instrucciones de trabajo de forma volátil mientras el equipo está encendido?", options: ["Disco duro magnético (HDD)", "Memoria RAM", "Memoria ROM de fábrica", "Unidad de respaldo USB"], ans: 1, sustento: "La memoria RAM es volátil y permite acceso rápido a los programas en ejecución." },
+      { comp: "Conocimientos Generales", topic: "Tecnología", q: "En las hojas de cálculo habituales, ¿con qué carácter se debe iniciar una celda para indicar que contendrá una fórmula o función?", options: ["Numeral (#)", "Signo igual (=)", "Arroba (@)", "Ampersand (&)"], ans: 1, sustento: "El signo igual (=) indica al programa que evalúe una expresión o fórmula." },
+      { comp: "Conocimientos Generales", topic: "Lenguaje", q: "¿Cuál de las siguientes palabras es esdrújula según las reglas generales de acentuación del español?", options: ["Árbol", "Canción", "Matemática", "Reloj"], ans: 2, sustento: "Ma-te-má-ti-ca lleva la sílaba tónica en la antepenúltima posición y siempre se tilda." },
+      { comp: "Conocimientos Generales", topic: "Lenguaje", q: "En la oración 'La maestra explicó la lección con ejemplos locales', ¿cuál es el núcleo del sujeto?", options: ["explicó", "la lección", "maestra", "ejemplos"], ans: 2, sustento: "El sujeto es 'La maestra' (quien realiza la acción) y su núcleo sustantivo es 'maestra'." },
+
+      // 76-100 Habilidades Socioemocionales
+      { comp: "Habilidades Socioemocionales", topic: "Empatía", q: "Durante las primeras horas de clase, un estudiante de secundaria permanece cabizbajo, no copia y parece agotado. ¿Cuál es la actuación docente más adecuada?", options: ["Reprenderlo en voz alta frente al curso para exigir disciplina", "Conversar brevemente en privado con empatía para indagar si ocurre algún problema y ofrecer apoyo", "Ignorarlo durante toda la jornada para no interrumpir el tema", "Anotar una sanción disciplinaria sin escuchar su versión"], ans: 1, sustento: "La escucha privada y empática protege la dignidad del estudiante y permite detectar necesidades reales." },
+      { comp: "Habilidades Socioemocionales", topic: "Conflictos", q: "Dos compañeros discuten acaloradamente por el uso de una computadora en el aula. ¿Qué conviene hacer en primer lugar?", options: ["Levantar la voz y amenazar con suspender la práctica a todos", "Mantener la calma, separar momentáneamente el foco de tensión y mediar un diálogo con turnos", "Expulsar a ambos del aula sin revisar lo sucedido", "Tomar partido de inmediato por quien habló primero"], ans: 1, sustento: "La autorregulación docente y la mediación restaurativa facilitan acuerdos responsables." },
+      { comp: "Habilidades Socioemocionales", topic: "Ética", q: "Un familiar solicita que se eleve la calificación final de un estudiante que no presentó sus trabajos, argumentando cercanía comunitaria. ¿Cuál es la respuesta ética?", options: ["Aceptar el pedido para evitar tensiones sociales", "Sostener criterios transparentes de evaluación y ofrecer planes de recuperación formales para todo el curso", "Modificar el registro en secreto sin informar a dirección", "Publicar las notas bajas en el mural para justificarse"], ans: 1, sustento: "La ética profesional exige imparcialidad, equidad y mecanismos abiertos de refuerzo." },
+      { comp: "Habilidades Socioemocionales", topic: "Convivencia", q: "Varios estudiantes comentan que un compañero sufre burlas reiteradas por su acento durante el recreo. ¿Cómo intervenir?", options: ["Minimizar el hecho diciendo que son bromas típicas de la edad", "Proteger al estudiante afectado, activar el protocolo escolar y trabajar normas de respeto con el grupo", "Culpar a la víctima por no responder con firmeza", "Desentenderse por ocurrir fuera del horario de clase"], ans: 1, sustento: "La prevención del acoso exige protección inmediata, seguimiento institucional y trabajo grupal." },
+      { comp: "Habilidades Socioemocionales", topic: "Familias", q: "Una madre acude molesta a la unidad educativa cuestionando una observación disciplinaria hacia su hijo. ¿Qué actitud favorece la resolución?", options: ["Responder con el mismo tono defensivo para imponer autoridad", "Escuchar con serenidad, mostrar evidencias objetivas y acordar compromisos conjuntos", "Retirarse de la reunión sin dar explicaciones", "Bloquear el canal de comunicación con la familia"], ans: 1, sustento: "La comunicación asertiva basada en hechos transforma el conflicto en corresponsabilidad." },
+      { comp: "Habilidades Socioemocionales", topic: "Inclusión", q: "En un curso ingresa una estudiante con hipoacusia leve que requiere apoyos para seguir las explicaciones orales. ¿Qué medida es pertinente?", options: ["Ubicarla al fondo del aula para que no distraiga al grupo", "Asignarle un lugar con buena visibilidad labial, vocalizar con claridad y acompañar con apoyos visuales", "Pedirle que solo copie de sus compañeros sin participar", "Solicitar su traslado a otro turno sin evaluación previa"], ans: 1, sustento: "Los ajustes razonables y los recursos visuales garantizan participación efectiva e inclusión." },
+      { comp: "Habilidades Socioemocionales", topic: "Colegas", q: "Una colega propone incorporar una rúbrica compartida y proyectos interdisciplinarios que implican ajustar el cronograma habitual. ¿Cuál es la postura constructiva?", options: ["Descalificar la propuesta por considerarla innecesaria", "Analizar los alcances en equipo y acordar una implementación gradual y realista", "Ignorar los mensajes del grupo docente", "Imponer unilateralmente el método anterior sin debate"], ans: 1, sustento: "El trabajo colaborativo fortalece la coherencia curricular cuando se planifica con viabilidad." },
+      { comp: "Habilidades Socioemocionales", topic: "Confianza", q: "Un grupo evita participar en plenarias por temor a equivocarse y ser ridiculizado. ¿Qué estrategia promueve un clima seguro?", options: ["Señalar públicamente cada error gramatical al instante", "Normalizar el error como insumo de aprendizaje y valorar los intentos de argumentación", "Dejar de hacer preguntas abiertas en clase", "Calificar con cero cada intervención imprecisa"], ans: 1, sustento: "La seguridad psicológica anima a formular hipótesis y construir comprensión colectiva." },
+      { comp: "Habilidades Socioemocionales", topic: "Equidad", q: "Al organizar prácticas de laboratorio o taller técnico, se observa que siempre los mismos estudiantes manipulan los instrumentos. ¿Qué conviene hacer?", options: ["Mantener los roles fijos para avanzar más rápido", "Establecer rotación equitativa de funciones para que todas y todos desarrollen competencias", "Asignar las herramientas solo a quienes ya saben usarlas", "Suspender las prácticas experimentales"], ans: 1, sustento: "La rotación equitativa evita estereotipos de género o capacidad y amplía aprendizajes." },
+      { comp: "Habilidades Socioemocionales", topic: "Retroalimentación", q: "Tras devolver una prueba con resultados bajos en gran parte del curso, ¿qué acción formativa resulta más efectiva?", options: ["Limitarse a entregar las hojas sin comentar los errores", "Revisar los fallos más frecuentes, explicar el procedimiento y proponer ejercicios de refuerzo", "Atribuir el resultado a la falta de inteligencia del grupo", "Adelantar dos temas nuevos para compensar el tiempo"], ans: 1, sustento: "La retroalimentación formativa orienta cómo cerrar brechas concretas de comprensión." },
+      { comp: "Habilidades Socioemocionales", topic: "Ejemplo", q: "¿Qué valor pedagógico tiene la coherencia entre las normas solicitadas al estudiantado y la conducta cotidiana del docente?", options: ["Solo evita observaciones administrativas menores", "Construye legitimidad moral y modela hábitos de respeto, puntualidad y rigor", "Permite flexibilizar cualquier regla sin justificación", "No influye en la cultura del aula"], ans: 1, sustento: "La coherencia ética cotidiana es uno de los pilares de la autoridad pedagógica." },
+      { comp: "Habilidades Socioemocionales", topic: "Interculturalidad", q: "Un estudiante duda al exponer en castellano porque su lengua materna es originaria y teme no expresarse con precisión. ¿Cómo actuar?", options: ["Corregirlo con burlas para que practique más", "Validar su repertorio lingüístico, ofrecer apoyos de vocabulario y reconocer el valor de su aporte", "Prohibir el uso de términos de su lengua en el aula", "Eximirlo de participar en actividades orales"], ans: 1, sustento: "El enfoque intracultural e intercultural reconoce la diversidad lingüística como riqueza." },
+      { comp: "Habilidades Socioemocionales", topic: "Autocuidado", q: "Durante el cierre trimestral se acumulan informes, revisiones y reuniones, generando irritabilidad. ¿Qué práctica es saludable?", options: ["Descargar el cansancio en las consultas de los estudiantes", "Priorizar tareas por urgencia, aplicar pausas breves y buscar apoyo colegiado cuando sea necesario", "Omitir la revisión de evaluaciones para terminar antes", "Faltar sin aviso a las instancias de coordinación"], ans: 1, sustento: "La regulación emocional y la planificación realista sostienen el bienestar docente." },
+      { comp: "Habilidades Socioemocionales", topic: "Honestidad", q: "Una estudiante entrega un teléfono móvil encontrado en el patio para que sea devuelto a su dueño. ¿Cuál es la respuesta socioemocional indicada?", options: ["Guardarlo en un cajón sin registrar la entrega", "Agradecer y reconocer públicamente la conducta honesta y gestionar la devolución segura", "Revisar su contenido para identificar al propietario", "Restar importancia al gesto ante el curso"], ans: 1, sustento: "Reconocer conductas prosociales refuerza la confianza y la ética comunitaria." },
+      { comp: "Habilidades Socioemocionales", topic: "Atención", q: "Después del recreo, el curso ingresa muy agitado y disperso. ¿Qué transición pedagógica favorece la concentración?", options: ["Aplicar un examen sorpresa como castigo", "Proponer una pausa breve de respiración o lectura focalizada antes de iniciar la consigna", "Gritar hasta lograr silencio absoluto", "Postergar toda la clase sin actividad alternativa"], ans: 1, sustento: "Las transiciones breves ayudan a regular la activación fisiológica y recuperar la atención." },
+      { comp: "Habilidades Socioemocionales", topic: "Solidaridad", q: "Un compañero docente atraviesa una emergencia familiar y necesita cubrir un turno de guardia. ¿Qué actitud refleja solidaridad institucional?", options: ["Negarse de plano sin escuchar el motivo", "Coordinar con el equipo para redistribuir el apoyo de manera solidaria y transparente", "Difundir rumores sobre su situación personal", "Exigir una compensación económica informal"], ans: 1, sustento: "La solidaridad colegiada fortalece el clima laboral sin perder la transparencia." },
+      { comp: "Habilidades Socioemocionales", topic: "Critica", q: "En un grupo de mensajería escolar circula una noticia alarmista sin fecha ni fuente verificable. ¿Cómo abordarlo en clase?", options: ["Reenviarla para alertar a las familias", "Aprovecharla para enseñar criterios de verificación de fuentes, autoría y contexto", "Ignorarla por completo aunque genere temor", "Sancionar a quien preguntó si era cierta"], ans: 1, sustento: "La alfabetización mediática transforma rumores en oportunidades de pensamiento crítico." },
+      { comp: "Habilidades Socioemocionales", topic: "Corresponsabilidad", q: "La asistencia a las reuniones de padres de familia es baja debido a jornadas laborales extensas. ¿Qué alternativa es más inclusiva?", options: ["Culpar a las familias por desinterés", "Ofrecer horarios flexibles, actas claras y canales accesibles de seguimiento", "Suspender la comunicación con los hogares", "Condicionar la matrícula a multas informales"], ans: 1, sustento: "Adaptar los formatos de encuentro facilita la corresponsabilidad real entre escuela y familia." },
+      { comp: "Habilidades Socioemocionales", topic: "Integridad", q: "Al revisar una calificación sumada a mano, un estudiante advierte que se le asignaron 5 puntos de más por error. ¿Cómo proceder?", options: ["Dejar la nota así para evitar trámites", "Agradecer la honestidad, corregir el registro conforme a norma y explicarlo al grupo", "Cuestionar la intención del estudiante", "Culpar al sistema de registro"], ans: 1, sustento: "La integridad evaluativa se demuestra corrigiendo errores con transparencia y gratitud." },
+      { comp: "Habilidades Socioemocionales", topic: "Liderazgo", q: "A dos semanas de una feria científica, el curso muestra desánimo por retrasos en sus maquetas. ¿Qué liderazgo moviliza mejor al grupo?", options: ["Cancelar la participación del curso", "Desglosar metas mínimas viables, asignar apoyos puntuales y reconocer avances parciales", "Asumir todo el trabajo el docente para evitar fallos", "Criticar la falta de compromiso en general"], ans: 1, sustento: "El liderazgo pedagógico combina claridad operativa, acompañamiento y motivación." },
+      { comp: "Habilidades Socioemocionales", topic: "Privacidad", q: "Un estudiante confía al docente una situación familiar delicada que afecta su seguridad. ¿Qué corresponde hacer?", options: ["Comentar el caso en la sala de profesores como anécdota", "Mantener la confidencialidad y activar de inmediato los canales de protección y orientación correspondientes", "Publicar avisos indirectos en redes o murales", "Debatir el problema en asamblea de curso"], ans: 1, sustento: "La confidencialidad y la derivación responsable protegen los derechos del estudiante." },
+      { comp: "Habilidades Socioemocionales", topic: "Pluralismo", q: "Durante un debate sobre políticas ambientales, surgen posturas opuestas entre estudiantes. ¿Cuál es el rol adecuado del moderador?", options: ["Imponer su propia opinión como verdad única", "Garantizar turnos, respeto mutuo y argumentación basada en evidencias", "Interrumpir al grupo minoritario", "Permitir descalificaciones personales si hay entusiasmo"], ans: 1, sustento: "El pluralismo en el aula requiere neutralidad procedimental y reglas de respeto." },
+      { comp: "Habilidades Socioemocionales", topic: "Flexibilidad", q: "Un corte de energía eléctrica interrumpe la proyección planificada para la clase. ¿Qué decisión demuestra flexibilidad didáctica?", options: ["Dar por terminada la hora sin actividad", "Reorientar la sesión hacia trabajo dialógico, pizarra o resolución de casos con el material disponible", "Exigir que los estudiantes traigan generadores", "Culpar a la dirección frente al curso"], ans: 1, sustento: "La flexibilidad pedagógica sostiene los objetivos de aprendizaje ante imprevistos." },
+      { comp: "Habilidades Socioemocionales", topic: "Vocación", q: "¿Qué rasgo expresa con mayor fidelidad el sentido ético de la formación docente en las ESFM?", options: ["La búsqueda exclusiva de un trámite administrativo", "El compromiso con la equidad, el respeto cultural y la mejora de la comunidad educativa", "La reproducción memorística sin diálogo", "La atención preferente solo a estudiantes aventajados"], ans: 1, sustento: "La vocación docente integra rigor académico, ética pública y servicio a la comunidad." },
+      { comp: "Habilidades Socioemocionales", topic: "Sentido", q: "Ante la pregunta '¿para qué nos sirve estudiar esto en la vida diaria?', ¿qué respuesta fortalece el aprendizaje?", options: ["Responder que solo sirve para aprobar el examen", "Vincular el contenido con decisiones prácticas, ciudadanía y problemas del entorno", "Callar para no perder tiempo", "Dictar una definición de memoria"], ans: 1, sustento: "El aprendizaje situado conecta los conceptos escolares con la vida real y comunitaria." }
+    ];
+
+    let currentIndex = 0;
+    let userAnswers = new Array(QUESTIONS.length).fill(null);
+    let timeLeftSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let timerPaused = false;
+    let examFinished = false;
+    let currentReviewFilter = "all";
+    let passageCollapsed = false;
+
+    function saveState() {
+      try {
+        const payload = {
+          currentIndex,
+          userAnswers,
+          timeLeftSeconds,
+          timerPaused,
+          examFinished
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {
+        // Ignorar errores de almacenamiento privado
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.userAnswers) && parsed.userAnswers.length === QUESTIONS.length) {
+          userAnswers = parsed.userAnswers;
+        }
+        if (typeof parsed.currentIndex === "number" && parsed.currentIndex >= 0 && parsed.currentIndex < QUESTIONS.length) {
+          currentIndex = parsed.currentIndex;
+        }
+        if (typeof parsed.timeLeftSeconds === "number" && parsed.timeLeftSeconds >= 0 && parsed.timeLeftSeconds <= TOTAL_SECONDS) {
+          timeLeftSeconds = parsed.timeLeftSeconds;
+        }
+        timerPaused = Boolean(parsed.timerPaused);
+        examFinished = Boolean(parsed.examFinished);
+      } catch (e) {
+        // Ignorar JSON corrupto
+      }
+    }
+
+    function navigateTo(sectionId) {
+      document.querySelectorAll(".section-view").forEach(el => el.classList.remove("active"));
+      document.getElementById("section-" + sectionId).classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.remove("bg-terracotta", "text-white", "shadow-sm");
+        if (btn.id === "nav-simulacro") {
+          btn.classList.add("bg-emeraldBo", "text-white");
+        } else {
+          btn.classList.add("text-warmCharcoal");
+        }
+      });
+
+      const activeBtn = document.getElementById("nav-" + sectionId);
+      if (sectionId !== "simulacro") {
+        activeBtn.classList.remove("text-warmCharcoal");
+        activeBtn.classList.add("bg-terracotta", "text-white", "shadow-sm");
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (sectionId === "simulacro" && !examFinished) {
+        startTimer();
+      }
+    }
+
+    function formatTime(sec) {
+      const clamped = Math.max(0, Math.floor(sec));
+      const h = String(Math.floor(clamped / 3600)).padStart(2, "0");
+      const m = String(Math.floor((clamped % 3600) / 60)).padStart(2, "0");
+      const s = String(clamped % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      const display = document.getElementById("timer-display");
+      const badge = document.getElementById("timer-badge");
+      const pauseBtn = document.getElementById("btn-pause-timer");
+
+      pauseBtn.textContent = timerPaused ? "Reanudar" : "Pausar";
+      display.textContent = formatTime(timeLeftSeconds);
+
+      timerInterval = setInterval(() => {
+        if (timerPaused || examFinished) return;
+        timeLeftSeconds--;
+        display.textContent = formatTime(timeLeftSeconds);
+
+        if (timeLeftSeconds <= 600 && timeLeftSeconds > 0) {
+          badge.classList.add("timer-warning");
+        } else {
+          badge.classList.remove("timer-warning");
+        }
+
+        saveState();
+
+        if (timeLeftSeconds <= 0) {
+          clearInterval(timerInterval);
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function togglePauseTimer() {
+      timerPaused = !timerPaused;
+      document.getElementById("btn-pause-timer").textContent = timerPaused ? "Reanudar" : "Pausar";
+      saveState();
+    }
+
+    function renderQuestion() {
+      const item = QUESTIONS[currentIndex];
+      document.getElementById("q-number-badge").textContent = `Pregunta ${currentIndex + 1} de ${QUESTIONS.length}`;
+
+      const compBadge = document.getElementById("q-component-badge");
+      compBadge.textContent = item.comp;
+      compBadge.className = "px-3 py-1 rounded-full text-xs font-extrabold ";
+      if (item.comp === "Comprensión Lectora") compBadge.className += "bg-terracotta/15 text-terracotta";
+      else if (item.comp === "Razonamiento Lógico") compBadge.className += "bg-ochre/20 text-amber-800";
+      else if (item.comp === "Conocimientos Generales") compBadge.className += "bg-textileBlue/15 text-textileBlue";
+      else compBadge.className += "bg-emeraldBo/15 text-emeraldBo";
+
+      document.getElementById("q-topic-label").textContent = item.topic;
+
+      const passageBox = document.getElementById("q-passage-box");
+      if (item.passage) {
+        passageBox.classList.remove("hidden");
+        document.getElementById("q-passage-text").textContent = item.passage;
+        applyPassageCollapsedState();
+      } else {
+        passageBox.classList.add("hidden");
+      }
+
+      document.getElementById("q-text").textContent = item.q;
+
+      const letters = ["A", "B", "C", "D"];
+      const optionsDiv = document.getElementById("q-options");
+      optionsDiv.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const selected = userAnswers[currentIndex] === idx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.onclick = () => selectAnswer(idx);
+        btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3 ${
+          selected
+            ? "border-emeraldBo bg-emeraldBo/10 shadow-sm"
+            : "border-warmCharcoal/10 bg-white hover:border-textileBlue/40 hover:bg-beigeBg/60"
+        }`;
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl shrink-0 flex items-center justify-center font-display font-bold text-sm ${
+            selected ? "bg-emeraldBo text-white" : "bg-beigeBg text-warmCharcoal"
+          }">${letters[idx]}</span>
+          <span class="text-sm sm:text-base font-semibold text-warmCharcoal pt-0.5">${opt}</span>
+        `;
+        optionsDiv.appendChild(btn);
+      });
+
+      document.getElementById("btn-prev").disabled = currentIndex === 0;
+      document.getElementById("btn-next").disabled = currentIndex === QUESTIONS.length - 1;
+
+      renderQuestionMap();
+      updateProgressBar();
+    }
+
+    function selectAnswer(idx) {
+      userAnswers[currentIndex] = idx;
+      saveState();
+      renderQuestion();
+    }
+
+    function clearCurrentAnswer() {
+      userAnswers[currentIndex] = null;
+      saveState();
+      renderQuestion();
+    }
+
+    function applyPassageCollapsedState() {
+      const scrollEl = document.getElementById("q-passage-scroll");
+      const btnEl = document.getElementById("btn-toggle-passage");
+      if (!scrollEl || !btnEl) return;
+      if (passageCollapsed) {
+        scrollEl.classList.add("hidden");
+        btnEl.textContent = "Ver lectura";
+      } else {
+        scrollEl.classList.remove("hidden");
+        btnEl.textContent = "Ocultar lectura";
+      }
+    }
+
+    function togglePassageBox() {
+      passageCollapsed = !passageCollapsed;
+      applyPassageCollapsedState();
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        saveState();
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        saveState();
+        renderQuestion();
+      }
+    }
+
+    function jumpToIndex(idx) {
+      currentIndex = idx;
+      saveState();
+      renderQuestion();
+    }
+
+    function renderQuestionMap() {
+      const grid = document.getElementById("question-map-grid");
+      grid.innerHTML = "";
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = i + 1;
+        btn.onclick = () => jumpToIndex(i);
+        let cls = "h-9 rounded-lg text-xs font-extrabold transition border ";
+        if (i === currentIndex) cls += "bg-terracotta text-white border-terracotta scale-105 shadow-sm";
+        else if (userAnswers[i] !== null) cls += "bg-emeraldBo text-white border-emeraldBo hover:opacity-90";
+        else cls += "bg-white text-warmCharcoal border-warmCharcoal/15 hover:bg-beigeBg";
+        btn.className = cls;
+        grid.appendChild(btn);
+      }
+    }
+
+    function updateProgressBar() {
+      const answered = userAnswers.filter(a => a !== null).length;
+      const pct = Math.round((answered / QUESTIONS.length) * 100);
+      document.getElementById("progress-label").textContent = `Respondidas: ${answered} / ${QUESTIONS.length}`;
+      document.getElementById("progress-percent").textContent = `${pct}%`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    function openConfirmFinishModal() {
+      const pending = userAnswers.filter(a => a === null).length;
+      document.getElementById("confirm-modal-text").textContent =
+        pending > 0
+          ? `Tienes ${pending} pregunta(s) sin responder. ¿Deseas finalizar y calificar de todos modos?`
+          : "Respondiste las 100 preguntas. ¿Deseas finalizar y ver tu diagnóstico?";
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeConfirmFinishModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+    }
+
+    function finishExam(skipScroll = false) {
+      closeConfirmFinishModal();
+      examFinished = true;
+      if (timerInterval) clearInterval(timerInterval);
+      saveState();
+
+      document.getElementById("btn-pause-timer").classList.add("hidden");
+      document.getElementById("exam-active-container").classList.add("hidden");
+      document.getElementById("exam-results-container").classList.remove("hidden");
+
+      let totalCorrect = 0;
+      const stats = {
+        "Comprensión Lectora": { ok: 0, total: 25, color: "bg-terracotta" },
+        "Razonamiento Lógico": { ok: 0, total: 25, color: "bg-ochre" },
+        "Conocimientos Generales": { ok: 0, total: 25, color: "bg-textileBlue" },
+        "Habilidades Socioemocionales": { ok: 0, total: 25, color: "bg-emeraldBo" }
+      };
+
+      QUESTIONS.forEach((q, i) => {
+        if (userAnswers[i] === q.ans) {
+          totalCorrect++;
+          stats[q.comp].ok++;
+        }
+      });
+
+      const elapsedSeconds = Math.max(0, TOTAL_SECONDS - timeLeftSeconds);
+      document.getElementById("res-score").textContent = `${totalCorrect} / 100`;
+      document.getElementById("res-percent").textContent = `${totalCorrect}%`;
+      document.getElementById("res-time-used").textContent = formatTime(elapsedSeconds);
+
+      const titleEl = document.getElementById("res-title");
+      const msgEl = document.getElementById("res-message");
+      if (totalCorrect >= 80) {
+        titleEl.textContent = "¡Muy buen desempeño!";
+        msgEl.textContent = "Mantienes un nivel sólido en los 4 componentes. Revisa tus fallos puntuales para afianzar detalles.";
+      } else if (totalCorrect >= 60) {
+        titleEl.textContent = "Buen avance en tu preparación";
+        msgEl.textContent = "Tienes base para mejorar. Analiza el sustento de las preguntas incorrectas y refuerza tu ritmo.";
+      } else {
+        titleEl.textContent = "Diagnóstico inicial completado";
+        msgEl.textContent = "Usa la revisión con sustento para detectar vacíos conceptuales y vuelve a intentarlo.";
+      }
+
+      const barsDiv = document.getElementById("res-bars-container");
+      barsDiv.innerHTML = "";
+      Object.entries(stats).forEach(([compName, data]) => {
+        const pct = Math.round((data.ok / data.total) * 100);
+        barsDiv.innerHTML += `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-sm font-bold">
+              <span class="text-warmCharcoal">${compName}</span>
+              <span class="text-warmMuted">${data.ok} / ${data.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-4 bg-warmCharcoal/10 rounded-full overflow-hidden">
+              <div class="h-full ${data.color} rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      const waResults = document.getElementById("results-wa-link");
+      waResults.setAttribute(
+        "href",
+        buildWhatsAppUrl(`Hola, obtuve ${totalCorrect}/100 en el Simulacro ESFM Bolivia y quiero más material.`)
+      );
+
+      renderReviewList(currentReviewFilter);
+      if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList(filter) {
+      currentReviewFilter = filter;
+      const mapIds = { all: "rev-btn-all", correct: "rev-btn-correct", wrong: "rev-btn-wrong" };
+      document.querySelectorAll(".rev-filter").forEach(b => {
+        b.classList.remove("bg-warmCharcoal", "text-white");
+        b.classList.add("bg-white", "border", "border-warmCharcoal/15");
+      });
+      const active = document.getElementById(mapIds[filter]);
+      if (active) {
+        active.classList.remove("bg-white", "border", "border-warmCharcoal/15");
+        active.classList.add("bg-warmCharcoal", "text-white");
+      }
+
+      const letters = ["A", "B", "C", "D"];
+      const list = document.getElementById("review-list");
+      list.innerHTML = "";
+
+      QUESTIONS.forEach((item, idx) => {
+        const uAns = userAnswers[idx];
+        const isCorrect = uAns === item.ans;
+        if (filter === "correct" && !isCorrect) return;
+        if (filter === "wrong" && isCorrect) return;
+
+        const card = document.createElement("div");
+        card.className = `bg-beigeCard rounded-2xl p-5 border-l-4 shadow-sm space-y-2 ${
+          isCorrect ? "border-emeraldBo" : "border-terracotta"
+        }`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-warmMuted">Pregunta ${idx + 1} • ${item.comp}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${
+              isCorrect ? "bg-emeraldBo/15 text-emeraldBo" : "bg-terracotta/15 text-terracotta"
+            }">${isCorrect ? "Correcta" : uAns === null ? "Sin responder" : "Incorrecta"}</span>
+          </div>
+          <p class="font-bold text-warmCharcoal text-sm sm:text-base">${item.q}</p>
+          <div class="text-xs sm:text-sm space-y-1">
+            <p><strong class="text-warmCharcoal">Tu respuesta:</strong> <span class="${isCorrect ? "text-emeraldBo font-bold" : "text-terracotta font-bold"}">${uAns !== null ? letters[uAns] + ") " + item.options[uAns] : "Ninguna"}</span></p>
+            <p><strong class="text-warmCharcoal">Correcta:</strong> <span class="text-emeraldBo font-bold">${letters[item.ans]}) ${item.options[item.ans]}</span></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border border-warmCharcoal/10 text-xs sm:text-sm text-warmCharcoal/90">
+            <strong class="text-textileBlue">Sustento:</strong> ${item.sustento}
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    function resetAndRestartExam() {
+      currentIndex = 0;
+      userAnswers = new Array(QUESTIONS.length).fill(null);
+      timeLeftSeconds = TOTAL_SECONDS;
+      timerPaused = false;
+      examFinished = false;
+      currentReviewFilter = "all";
+      localStorage.removeItem(STORAGE_KEY);
+
+      document.getElementById("timer-badge").classList.remove("timer-warning");
+      document.getElementById("btn-pause-timer").classList.remove("hidden");
+      document.getElementById("btn-pause-timer").textContent = "Pausar";
+      document.getElementById("exam-results-container").classList.add("hidden");
+      document.getElementById("exam-active-container").classList.remove("hidden");
+
+      renderQuestion();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      hydrateWhatsAppLinks();
+      loadState();
+      renderQuestion();
+      document.getElementById("timer-display").textContent = formatTime(timeLeftSeconds);
+      if (examFinished) {
+        finishExam(true);
+      }
+    });
+  </script>
+</body>
+</html>
